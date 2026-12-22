@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 from sources import SITE, document, safe_url
 
 LINK = re.compile(r"\]\((?:<(https://[^>]+)>|(https://[^\s)]+))\)")
-ROW = re.compile(r"^- \[(.*?)\]\((\S+?)\) by [*_](.+?)[*_]")
+ROW = re.compile(r"^- \[(.*?)\]\((\S+?)\) by [*_](.+?)[*_](?= — |$)")
 
 
 def read_catalog(text):
@@ -71,7 +71,7 @@ def external_links(markdown):
             if not (first or second).startswith(SITE + "/")}
 
 
-def inventory(catalog):
+def inventory(catalog, documents=None):
     index = json.loads(document(SITE + "/api/questions", "application/json"))
     groups = lesson_index(index)
     home = document(SITE + "/", "text/html")
@@ -89,6 +89,8 @@ def inventory(catalog):
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         for (url, questions), text in zip(groups.items(), pool.map(read, groups)):
+            if documents is not None:
+                documents[url] = text
             heading = questions[0]["title"]
             if "/paths/" in url:
                 count = text.count("[Open this step](")

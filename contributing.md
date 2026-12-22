@@ -41,11 +41,13 @@ Before submitting, please ensure your resource meets these criteria:
 
 ### Adding Agent Skills
 
-Agent Skills are curated from [SkillsMP](https://skillsmp.com). To suggest a new skill:
+Link directly to a public skill source on GitHub. Verify the name and author against its SKILL.md and describe one task it helps with. Review the permissions and scripts it uses. A marketplace listing alone is insufficient.
 
-1. Ensure the skill is published on SkillsMP
-2. Add it to the appropriate leader-type bucket in the Agent Skills section
-3. Follow the format: `- [skill-name](skillsmp-url) by *author* ⭐ stars — Description`
+Use `- [skill-name](https://github.com/owner/repo/tree/main/skill) by *author* — Description`.
+
+### Checking the directory
+
+Run `python3 -B -m unittest discover -s maintenance` from the repository root. See [resource maintenance](maintenance/README.md) for the automated review and how new public readings reach this list.
 
 ### Reporting Issues
 

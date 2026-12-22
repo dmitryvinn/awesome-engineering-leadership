@@ -4,9 +4,11 @@ on:
   schedule:
     - cron: "23 8 * * 1"
     - cron: "47 7 1 * *"
+  pull_request:
+    paths: ["README.md", "LEARNING-PATHS.md", "maintenance/**", ".github/workflows/check-links.yml"]
   push:
     branches: [main]
-    paths: ["README.md", "maintenance/**", ".github/workflows/check-links.yml"]
+    paths: ["README.md", "LEARNING-PATHS.md", "maintenance/**", ".github/workflows/check-links.yml"]
   workflow_dispatch:
     inputs:
       scope:
@@ -23,7 +25,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s maintenance
+
   review:
+    if: github.event_name != 'pull_request'
     outputs:
       patch: ${{ steps.proposal.outputs.patch }}
     runs-on: ubuntu-latest
@@ -79,10 +92,11 @@ jobs:
             echo "An earlier proposal is still open. The latest patch is in the artifact. No branch was overwritten." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git apply --index --include=README.md resource-review/suggested-links.patch
-          test "$(git diff --cached --name-only)" = "README.md"
+          git apply --index --include=README.md --include=LEARNING-PATHS.md resource-review/suggested-links.patch
+          if git diff --cached --name-only | grep -Ev '^(README|LEARNING-PATHS)\.md$'; then exit 1; fi
+          if git diff --cached --quiet; then exit 1; fi
           git diff --cached --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Propose verified publisher links from engleader.dev"
+          git commit -m "Propose reading and source updates from engleader.dev"
           git push origin "HEAD:refs/heads/$branch"

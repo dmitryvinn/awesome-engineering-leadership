@@ -1,6 +1,5 @@
 """Build a review digest from the deployed library, the public list and publisher feeds."""
 import argparse
-import calendar
 import difflib
 import html
 import json
@@ -14,6 +13,8 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 from library import inventory, live_catalog, read_catalog, ROW
+from published import additions, differences, insert_entries
+from reading_directory import reading_directory
 from sources import get, normalize, safe_url, scan
 
 FEEDS = {
@@ -128,12 +129,19 @@ def report(mode, readme, output):
     listed = read_catalog(readme)
     catalog = live_catalog()
     live = list(catalog.values())
-    uses, paths, stats = inventory(catalog)
+    docs = {}
+    uses, paths, stats = inventory(catalog, docs)
+    upcoming = list(additions(listed, live))
+    for item in upcoming:
+        uses[item["sourceUrl"]].add("New public resource")
     proposals = list(candidates(listed, live))
+    metadata, independent = differences(listed, live)
     known = {normalize(r["sourceUrl"]) for r in live + listed}
     recent, warnings = feeds(known, today)
     for item in proposals:
         uses[item["new"]].add("URL candidate")
+    for item in independent:
+        uses[item["url"]].add(item["title"])
     if mode == "full":
         for item in live + listed:
             uses[item["sourceUrl"]].add(item["title"])
@@ -142,11 +150,18 @@ def report(mode, readme, output):
     observations = scan(uses)
     counts = Counter(status for status, _ in observations.values())
     approved = [p for p in proposals if observations[p["new"]][0] == "available"]
-    changed = updated_readme(readme, approved)
-    if changed != readme:
-        patch = difflib.unified_diff(readme.splitlines(True), changed.splitlines(True),
-                                     fromfile="a/README.md", tofile="b/README.md", n=2)
-        (output / "suggested-links.patch").write_text("".join(patch))
+    accessible = [row for row in upcoming if observations[row["sourceUrl"]][0] == "available"]
+    changed = recount(insert_entries(updated_readme(readme, approved), accessible))
+    changes = {
+        "README.md": (readme, changed),
+        "LEARNING-PATHS.md": (Path("LEARNING-PATHS.md").read_text(), reading_directory(docs, catalog)),
+    }
+    patch = "".join("".join(difflib.unified_diff(
+        before.splitlines(True), after.splitlines(True),
+        fromfile="a/" + name, tofile="b/" + name, n=2))
+        for name, (before, after) in changes.items())
+    if patch:
+        (output / "suggested-links.patch").write_text(patch)
     shortlist = [(url, row) for url, row in observations.items()
                  if row[0] in ("missing", "review-title", "review-landing-page")]
     summary = [
@@ -158,6 +173,7 @@ def report(mode, readme, output):
         "", "## Publisher responses", "", "| Result | URLs |", "| --- | ---: |",
         *[f"| {label} | {count} |" for label, count in sorted(counts.items())], "",
         "A missing URL returned 404 or 410 twice. Access limits, timeouts and redirects need separate judgment.",
+        "", f"{len(metadata)} title or credit differences and {len(independent)} list-only entries need comparison.",
         "", "## Review first", "",
     ]
     for url, (result, _) in sorted(shortlist, key=lambda pair: pair[1][0])[:15]:
@@ -166,7 +182,8 @@ def report(mode, readme, output):
         summary.append("No repeated missing pages or suspected retirements in this sample.")
     summary += ["", "## Proposed updates", "",
                 f"{len(approved)} accessible link alternatives match the same title and credit in the live catalog.",
-                "The artifact includes a patch for changed URLs or stale catalog counts. Check the edition before merging."]
+                f"{len(accessible)} new published readings passed the URL check out of {len(upcoming)} candidate additions.",
+        "The artifact proposes updates to reading links, additions, counts and path references. Check the edition before merging."]
     summary.extend(f"- {display(p['title'])} · {urlsplit(p['new']).hostname}" for p in approved[:6])
     summary += ["", "## Recent publisher suggestions", ""]
     for item in recent[:10]:
@@ -182,7 +199,9 @@ def report(mode, readme, output):
     details = {
         "date": str(today), "scope": mode, "coverage": stats, "counts": counts,
         "reviewPath": path, "recent": recent, "feedWarnings": warnings,
-        "suggestedLinks": approved,
+        "suggestedLinks": approved, "changedCreditsOrTitles": metadata, "independentEntries": independent,
+        "newResources": [{"title": v["title"], "url": v["sourceUrl"],
+                          "result": observations[v["sourceUrl"]][0]} for v in upcoming],
         "sources": [{"url": url, "result": result, "status": code, "usedBy": sorted(uses[url])}
                     for url, (result, code) in observations.items()],
     }
