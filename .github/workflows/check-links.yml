@@ -1,98 +1,88 @@
-name: Check for Broken Links
+name: Library resource review
 
 on:
   schedule:
-    - cron: '0 8 * * 1'
+    - cron: "23 8 * * 1"
+    - cron: "47 7 1 * *"
+  push:
+    branches: [main]
+    paths: ["README.md", "maintenance/**", ".github/workflows/check-links.yml"]
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Choose priority readings or the full catalog
+        type: choice
+        default: weekly
+        options: [weekly, full]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-${{ github.ref }}-${{ github.event.schedule || inputs.scope || 'push' }}
+  cancel-in-progress: false
 
 jobs:
-  check-links:
+  review:
+    outputs:
+      patch: ${{ steps.proposal.outputs.patch }}
     runs-on: ubuntu-latest
-    permissions:
-      issues: write
-
+    timeout-minutes: 35
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install lychee link checker
-        run: |
-          curl -sLO https://github.com/lycheeverse/lychee/releases/latest/download/lychee-x86_64-unknown-linux-gnu.tar.gz
-          tar xzf lychee-x86_64-unknown-linux-gnu.tar.gz
-          chmod +x lychee
-          sudo mv lychee /usr/local/bin/
-
-      - name: Check links in README.md
-        id: lychee
-        continue-on-error: true
-        run: |
-          lychee \
-            --no-progress \
-            --format markdown \
-            --output lychee-report.md \
-            --exclude-mail \
-            --exclude 'linkedin\.com' \
-            --exclude 'twitter\.com' \
-            --exclude 'x\.com' \
-            --max-retries 3 \
-            --timeout 30 \
-            --accept 200,204,301,302,403,429 \
-            README.md || true
-
-      - name: Check for broken links
-        id: broken
-        run: |
-          if grep -q "🔥 Errors" lychee-report.md 2>/dev/null; then
-            echo "has_errors=true" >> $GITHUB_OUTPUT
-          else
-            echo "has_errors=false" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Create or update issue with broken links
-        if: steps.broken.outputs.has_errors == 'true'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test source checks and proposal rules
+        run: python3 -B -m unittest discover -s maintenance
+      - name: Check current references and find recent reading
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SCOPE: ${{ github.event.schedule == '47 7 1 * *' && 'full' || inputs.scope || 'weekly' }}
+        run: python3 -B maintenance/review.py --scope "$SCOPE"
+      - name: Confirm suggested changes apply cleanly
+        id: proposal
         run: |
-          REPORT=$(cat lychee-report.md )
-
-          BODY=$(cat <<'ISSUE_BODY'
-          ## 🔗 Weekly Broken Link Report
-
-          The automated link checker found broken URLs in README.md.
-
-          <details>
-          <summary>Full lychee report</summary>
-
-          ISSUE_BODY
-          )
-          BODY="${BODY}
-
-          ${REPORT}
-
-          </details>
-
-          ---
-          *This issue was automatically created by the [check-links](.github/workflows/check-links.yml) GitHub Action.*"
-
-          # Check if an open issue already exists
-          EXISTING=$(gh issue list --label "broken-links" --state open --json number --jq '.[0].number' 2>/dev/null || echo "")
-
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body "$BODY"
-            echo "Updated existing issue #$EXISTING"
-          else
-            gh issue create \
-              --title "🔗 Broken links found in README.md" \
-              --body "$BODY" \
-              --label "broken-links"
-            echo "Created new issue"
+          test -s resource-review/report.json
+          if test -f resource-review/suggested-links.patch; then
+            git apply --check resource-review/suggested-links.patch
+            echo 'patch=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Keep the review and suggested changes for 45 days
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: resource-review
+          path: resource-review/
+          if-no-files-found: error
+          retention-days: 45
 
-      - name: Summary
+
+  suggest:
+    needs: review
+    if: github.ref == 'refs/heads/main' && needs.review.outputs.patch == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: resource-review
+          path: resource-review
+      - name: Stage verified URL changes for review
         run: |
-          if [ -f lychee-report.md ]; then
-            echo "## Link Check Results" >> $GITHUB_STEP_SUMMARY
-            cat lychee-report.md >> $GITHUB_STEP_SUMMARY
-          else
-            echo "## ✅ All links are valid" >> $GITHUB_STEP_SUMMARY
+          branch=automation/reading-links
+          echo "[Review the proposed links](https://github.com/$GITHUB_REPOSITORY/compare/main...$branch)" >> "$GITHUB_STEP_SUMMARY"
+          if git show-ref --verify --quiet "refs/remotes/origin/$branch" && ! git merge-base --is-ancestor "origin/$branch" HEAD; then
+            echo "An earlier proposal is still open. The latest patch is in the artifact. No branch was overwritten." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+          git apply --index --include=README.md resource-review/suggested-links.patch
+          test "$(git diff --cached --name-only)" = "README.md"
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Propose verified publisher links from engleader.dev"
+          git push origin "HEAD:refs/heads/$branch"
