@@ -18,7 +18,7 @@ Choose one of [these 13 paths](https://engleader.dev/learning-paths) or browse t
 
 ## Additional readings
 
-These 132 source links supplement the main list. Open a title for the original or follow a path or topic for context.
+These 128 source links supplement the main list. Open a title for the original or follow a path or topic for context.
 
 ### Numbers and symbols
 
@@ -31,7 +31,6 @@ These 132 source links supplement the main list. Open a title for the original o
 
 - [A CTO's Roadmap to Security Compliance](https://scytale.ai/resources/a-ctos-roadmap-to-security-compliance-your-go-to-handbook-for-attaining-soc-2-and-iso-27001/) — [CTO / Head of Engineering Track](https://engleader.dev/learning-paths/cto-head-of-engineering-track#learning-module-card-29)
 - [A Modern Developer Workflow for the AI-Enabled World](https://danicat.dev/posts/developer-workflow-ai-world/) — [AI-Native Engineering Leadership](https://engleader.dev/learning-paths/ai-native-engineering-leadership#learning-module-card-17)
-- [a16z](https://a16z.com/podcasts/) — [AI-Native Engineering Leadership](https://engleader.dev/learning-paths/ai-native-engineering-leadership#learning-module-card-20)
 - [AI for Everyone](https://www.coursera.org/learn/ai-for-everyone) — [AI-Native Engineering Leadership](https://engleader.dev/learning-paths/ai-native-engineering-leadership#learning-module-card-16)
 - [AI in the software development lifecycle](https://www.cio.com/article/4031347/ai-in-the-software-development-lifecycle.html) — [AI-Native Engineering Leadership](https://engleader.dev/learning-paths/ai-native-engineering-leadership#learning-module-card-16)
 - [An Engineering Manager’s Bill of Rights (and Responsibilities)](https://www.honeycomb.io/blog/an-engineering-managers-bill-of-rights-and-responsibilities) — [Building &amp; Scaling Engineering Teams](https://engleader.dev/learning-paths/building-and-scaling-engineering-teams#learning-module-card-31) · [IC to Manager Transition](https://engleader.dev/learning-paths/ic-to-manager-transition#learning-module-card-10)
@@ -55,7 +54,7 @@ These 132 source links supplement the main list. Open a title for the original o
 - [Death by Meeting: A Leadership Fable...About Solving the Most Painful Problem in Business](https://www.tablegroup.com/product/dbm/) — [First 90 Days as an EM](https://engleader.dev/learning-paths/first-90-days-as-an-em#learning-module-card-4)
 - [Delegation Poker](https://management30.com/practice/delegation-poker/) — [IC to Manager Transition](https://engleader.dev/learning-paths/ic-to-manager-transition#learning-module-card-8)
 - [Developing Engineering Leaders: How to Nurture the Future](https://www.codility.com/blog/engineering-development-how-to-nurture-future-engineering-leaders/) — [Engineering Director &amp; VP Track](https://engleader.dev/learning-paths/engineering-director-and-vp-track#learning-module-card-25)
-- [DORA · Platform engineering](https://dora.dev/capabilities/platform-engineering/) — [Decide whether a rewrite is worth funding](https://engleader.dev/guide/technical-investments) · [Platform Engineering Leadership](https://engleader.dev/learning-paths/platform-engineering-leadership#learning-module-card-47) · [Technical Strategy &amp; Architecture Leadership](https://engleader.dev/learning-paths/technical-strategy-and-architecture-leadership#learning-module-card-39)
+- [DORA · Platform engineering](https://dora.dev/capabilities/platform-engineering/) — [Decide whether a rewrite is worth funding](https://engleader.dev/guide/technical-investments) · [Platform Engineering Leadership](https://engleader.dev/learning-paths/platform-engineering-leadership#learning-module-card-46) · [Technical Strategy &amp; Architecture Leadership](https://engleader.dev/learning-paths/technical-strategy-and-architecture-leadership#learning-module-card-39)
 - [Due Diligence](https://pro.bloomberglaw.com/insights/contracts/due-diligence/) — [CTO / Head of Engineering Track](https://engleader.dev/learning-paths/cto-head-of-engineering-track#learning-module-card-29)
 
 ### E
@@ -87,7 +86,7 @@ These 132 source links supplement the main list. Open a title for the original o
 - [Google re:Work · Structured interviewing](https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices) — [Make a fair hiring decision from conflicting evidence](https://engleader.dev/guide/hiring)
 - [Google SRE Workbook · Eliminating toil](https://sre.google/workbook/eliminating-toil/) — [Choose your first priority as a manager](https://engleader.dev/guide/role-and-priorities)
 - [Google SRE Workbook · Example error budget policy](https://sre.google/workbook/error-budget-policy/) — [Engineering Culture &amp; Developer Experience](https://engleader.dev/learning-paths/engineering-culture-and-developer-experience#learning-module-card-42) · [Lead an incident and decide when it’s safe to resume](https://engleader.dev/guide/incidents-reliability)
-- [Google SRE Workbook · Incident response](https://sre.google/workbook/incident-response/) — [Engineering Culture &amp; Developer Experience](https://engleader.dev/learning-paths/engineering-culture-and-developer-experience#learning-module-card-45) · [Lead an incident and decide when it’s safe to resume](https://engleader.dev/guide/incidents-reliability)
+- [Google SRE Workbook · Incident response](https://sre.google/workbook/incident-response/) — [AI-Native Engineering Leadership](https://engleader.dev/learning-paths/ai-native-engineering-leadership#learning-module-card-18) · [Engineering Culture &amp; Developer Experience](https://engleader.dev/learning-paths/engineering-culture-and-developer-experience#learning-module-card-45) · [Lead an incident and decide when it’s safe to resume](https://engleader.dev/guide/incidents-reliability)
 
 ### H
 
@@ -139,8 +138,6 @@ These 132 source links supplement the main list. Open a title for the original o
 - [Page-led meetings](https://www.atlassian.com/team-playbook/plays/page-led-meeting) — [First 90 Days as an EM](https://engleader.dev/learning-paths/first-90-days-as-an-em#learning-module-card-4)
 - [Platform as a Product](https://www.thoughtworks.com/insights/looking-glass/platforms-as-products) — [Platform Engineering Leadership](https://engleader.dev/learning-paths/platform-engineering-leadership#learning-module-card-48)
 - [Platform Engineering Community](https://platformengineering.org/about) — [Platform Engineering Leadership](https://engleader.dev/learning-paths/platform-engineering-leadership#learning-module-card-50)
-- [Platform Strategy](https://executive.mit.edu/course/platform-strategy/a056g00000URaZVAA1.html) — [Technical Strategy &amp; Architecture Leadership](https://engleader.dev/learning-paths/technical-strategy-and-architecture-leadership#learning-module-card-39)
-- [PlatformCon](https://platformcon.com/) — [Platform Engineering Leadership](https://engleader.dev/learning-paths/platform-engineering-leadership#learning-module-card-46)
 - [Prediction Machines: The Simple Economics of Artificial Intelligence](https://www.predictionmachines.ai/pre-order) — [AI-Native Engineering Leadership](https://engleader.dev/learning-paths/ai-native-engineering-leadership#learning-module-card-19)
 - [Preview of the HBR Guide to Persuasive Presentations](https://hbr.org/2012/11/preview-hbr-guide-to-persuasiv) — [Engineering Director &amp; VP Track](https://engleader.dev/learning-paths/engineering-director-and-vp-track#learning-module-card-23)
 - [Principles of Developer Experience](https://cpojer.net/posts/principles-of-devx) — [Engineering Culture &amp; Developer Experience](https://engleader.dev/learning-paths/engineering-culture-and-developer-experience#learning-module-card-41)
@@ -163,7 +160,6 @@ These 132 source links supplement the main list. Open a title for the original o
 
 - [Team Meetings: 6 Tips to Make Team Meetings Worth the Time](https://www.atlassian.com/work-management/project-collaboration/team-meetings) — [First 90 Days as an EM](https://engleader.dev/learning-paths/first-90-days-as-an-em#learning-module-card-4)
 - [Team Topologies Distilled](https://www.youtube.com/watch?v=HAsR4NiqYVI) — [Building &amp; Scaling Engineering Teams](https://engleader.dev/learning-paths/building-and-scaling-engineering-teams#learning-module-card-33)
-- [Team Topologies Website](https://teamtopologies.com/) — [Building &amp; Scaling Engineering Teams](https://engleader.dev/learning-paths/building-and-scaling-engineering-teams#learning-module-card-33)
 - [Technical Debt Quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html) — [Technical Strategy &amp; Architecture Leadership](https://engleader.dev/learning-paths/technical-strategy-and-architecture-leadership#learning-module-card-38)
 - [Technology Strategy Patterns](https://www.oreilly.com/library/view/technology-strategy-patterns/9781492040866/) — [CTO / Head of Engineering Track](https://engleader.dev/learning-paths/cto-head-of-engineering-track#learning-module-card-27) · [Technical Strategy &amp; Architecture Leadership](https://engleader.dev/learning-paths/technical-strategy-and-architecture-leadership#learning-module-card-36) · [The Staff+ Engineer Path](https://engleader.dev/learning-paths/the-staff-plus-engineer-path#learning-module-card-13)
 - [Thanks for the Feedback](https://www.penguinrandomhouse.com/books/313485/thanks-for-the-feedback-by-douglas-stone-and-sheila-heen/) — [First 90 Days as an EM](https://engleader.dev/learning-paths/first-90-days-as-an-em#learning-module-card-5) · [IC to Manager Transition](https://engleader.dev/learning-paths/ic-to-manager-transition#learning-module-card-9)
